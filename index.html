@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlanFoireux.fr | Sécurisez votre Swap d'Alternance</title>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e429f;
+            --accent: #f59e0b;
+            --success: #059669;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            /* Correction : Ajout de la variable secondary */
+            --secondary: #111827; 
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-light); 
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 1rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-size: 1.25rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+        .status-incognito { 
+            font-size: 0.75rem;
+            background: #d1fae5; 
+            color: var(--success); 
+            padding: 4px 12px; 
+            border-radius: 99px; 
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 10%;
+            background: linear-gradient(180deg, var(--white) 0%, var(--bg-light) 100%);
+            text-align: center;
+        }
+
+        .badge-premium {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border: 1px solid #dbeafe;
+        }
+
+        h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -1px; }
+        .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 2.5rem; }
+
+        /* CTA Buttons */
+        .cta-container { display: flex; gap: 1rem; justify-content: center; }
+        .btn-primary { 
+            background: var(--primary);
+            color: var(--white); 
+            padding: 1rem 2rem; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            text-decoration: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* Triple Garantie Section */
+        .features { padding: 4rem 10%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .feature-card { 
+            background: var(--white);
+            padding: 2.5rem; 
+            border-radius: 16px; 
+            border: 1px solid #e5e7eb; 
+            transition: 0.3s;
+        }
+        .feature-card:hover { border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .icon-box { margin-bottom: 1.5rem; color: var(--primary); }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Bullshit Meter Visualization */
+        .meter-container { margin-top: 1.5rem; background: #f3f4f6; height: 8px; border-radius: 4px; overflow: hidden; }
+        .meter-fill { height: 100%; background: var(--success); width: 85%; }
+
+        /* Proof Section */
+        /* Correction : Nettoyage du background en double */
+        .proof { 
+            background: var(--secondary); 
+            color: var(--white); 
+            padding: 4rem 10%; 
+            border-radius: 24px; 
+            margin: 0 5% 4rem;
+        }
+        .proof-grid { display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 2rem; }
+        .stat-item h4 { font-size: 2.5rem; color: var(--accent); }
+
+        /* Footer */
+        footer { padding: 4rem 10%; text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid #e5e7eb; }
+
+        /* Animation */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate { animation: fadeIn 0.8s ease-out forwards; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">PLANFOIREUX<span style="color:var(--accent)">.FR</span></div>
+    <div class="status-incognito">
+        <span style="height:8px; width:8px; background:var(--success); border-radius:50%"></span>
+        MODE INCOGNITO : ACTIF
+    </div>
+</header>
+
+<section class="hero animate">
+    <span class="badge-premium">COMPATIBLE MBWAY & RÉFÉRENTIELS OPCO</span>
+    <h1>Ton alternance ne te mérite pas.<br><span style="color:var(--primary)">Swappe-la proprement.</span></h1>
+    <p>La première plateforme de transfert de contrat qui synchronise ton école, ton salaire et tes missions sans aucune interruption administrative.</p>
+    
+    <div class="cta-container">
+        <a onclick="handleSwap()" class="btn-primary">Lancer mon diagnostic Swap</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card animate" style="animation-delay: 0.2s">
+        <div class="icon-box"><i data-lucide="refresh-cw" size="32"></i></div>
+        <h3>Synchronisation OPCO</h3>
+        <p>Zéro jour de carence. Notre algorithme aligne les dates de fin et de début de contrat au jour près pour garantir ton salaire et tes frais de scolarité.</p>
+    </div>
+
+    <div class="feature-card animate" style="animation-delay: 0.4s">
+        <div class="icon-box"><i data-lucide="radar" size="32"></i></div>
+        <h3>Bullshit Score™ : 15%</h3>
+        <p>Basé sur l'analyse réelle des livrets d'apprentissage des anciens. On vérifie que la "stratégie digitale" n'est pas une couverture pour du tri de courrier.</p>
+        <div class="meter-container"><div class="meter-fill"></div></div>
+        <p style="font-size: 0.7rem; margin-top: 5px;">Taux de missions réelles certifiées</p>
+    </div>
+
+    <div class="feature-card animate" style="animation-delay: 0.6s">
+        <div class="icon-box"><i data-lucide="shield-check" size="32"></i></div>
+        <h3>Période d'Essai Miroir</h3>
+        <p>Sécurité totale : Si le swap échoue durant les 15 premiers jours, notre assurance "Back-to-Campus" active immédiatement un poste de secours premium.</p>
+    </div>
+</section>
+
+<section class="proof animate">
+    <div class="proof-grid">
+        <div class="stat-item">
+            <h4>452</h4>
+            <p>Swaps Réussis</p>
+        </div>
+        <div class="stat-item">
+            <h4>0€</h4>
+            <p>De perte de salaire</p>
+        </div>
+        <div class="stat-item">
+            <h4>100%</h4>
+            <p>Discrétion Employeur</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>PlanFoireux.fr est un outil satirique d'aide à la décision.<br>
+    Mentions Légales | Politique de Confidentialité "Anti-Tuteur" | © 2026 Promo MBway</p>
+</footer>
+
+<script>
+    // Correction : Activation des icônes au chargement
+    lucide.createIcons();
+
+    function handleSwap() {
+        const email = prompt("Théo ? C'est toi ? Entre ton mail d'école pour tester ton éligibilité (On jure que ton tuteur ne verra rien) :");
+        if (email) {
+            alert("Analyse en cours... Ton score de Bullshit actuel est de 87%. Tu es éligible à un Swap Prioritaire vers un poste 'Vraie Stratégie'. On s'occupe de l'OPCO !");
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log("PlanFoireux prêt pour le déploiement.");
+    });
+</script>
+
+</body>
+</html>
